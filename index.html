@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1118">
+<title>Market Intelligence — Global Financial Dashboard</title>
+<style>
+:root{--bg:#0b1118;--panel:#111b25;--panel2:#152230;--line:#243443;--text:#e8eef5;--muted:#91a2b4;--green:#28c58a;--red:#f06b75;--gold:#e9b95b;--blue:#6ea8fe}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#0d151e;position:sticky;top:0;z-index:5}
+.brand{font-weight:800;letter-spacing:.5px;font-size:17px}.brand span{color:var(--green)}.topright{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:12px}.pill{border:1px solid var(--line);padding:7px 10px;border-radius:20px}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 66px)}
+aside{border-right:1px solid var(--line);padding:20px 12px;background:#0d151e}.navlabel{font-size:10px;letter-spacing:1.4px;color:#66798b;margin:18px 10px 8px}.nav a{display:block;color:#a9b8c7;text-decoration:none;padding:10px 12px;border-radius:8px;margin:3px 0}.nav a.active,.nav a:hover{background:#1a2a37;color:#fff}.nav a.active{border-left:3px solid var(--green)}
+main{padding:26px;max-width:1500px;width:100%;margin:auto}.eyebrow{color:var(--green);font-size:11px;font-weight:700;letter-spacing:1.5px}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:22px}h1{font-size:26px;margin:5px 0 3px}h2{font-size:15px;margin:0 0 15px}.sub{color:var(--muted);font-size:13px}.date{color:var(--muted);font-size:12px}
+.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}.statlabel{color:var(--muted);font-size:12px}.statvalue{font-size:23px;font-weight:750;margin:8px 0 2px}.positive{color:var(--green)}.negative{color:var(--red)}.neutral{color:var(--gold)}
+.two{grid-template-columns:1.2fr .8fr;margin-bottom:15px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.table{width:100%;border-collapse:collapse;font-size:12px}.table th{text-align:left;color:#8295a7;font-weight:600;padding:9px 7px;border-bottom:1px solid var(--line)}.table td{padding:12px 7px;border-bottom:1px solid #1d2b38}.table tr:last-child td{border-bottom:0}.symbol{font-weight:700}.tag{display:inline-block;border-radius:5px;padding:3px 7px;font-size:10px;background:#1d3a32;color:#65d9ad}.tag.warn{background:#3b3020;color:#eac16f}.tag.down{background:#3c252b;color:#f28a92}
+.event{display:grid;grid-template-columns:55px 1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid #1d2b38;align-items:center}.event:last-child{border:0}.time{color:var(--muted);font-size:11px}.eventname{font-weight:600;font-size:12px}.eventmeta{font-size:11px;color:var(--muted)}.impact{font-size:10px;border:1px solid #594b2d;color:#eac16f;border-radius:5px;padding:3px 6px}
+.insight{border-left:3px solid var(--blue);padding:12px 13px;background:#142331;border-radius:0 8px 8px 0;margin:10px 0;color:#c4d2df;font-size:12px}.insight strong{color:#fff}.asset{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1d2b38}.asset:last-child{border:0}.asset small{display:block;color:var(--muted);font-size:10px}.footer{margin:18px 0;color:#687b8d;font-size:10px;text-align:center}.notice{background:#30291d;border:1px solid #66512a;color:#e9c77f;padding:10px 13px;border-radius:8px;font-size:11px;margin-bottom:17px}
+button{background:#1b2d3b;color:#dce8f2;border:1px solid #314657;border-radius:7px;padding:8px 11px;font-size:11px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:none}main{padding:18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr}.heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){header{padding:0 14px}.topright .pill{display:none}main{padding:14px}.statvalue{font-size:20px}.card{padding:14px}.table{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="brand">MARKET<span>INTELLIGENCE</span></div><div class="topright"><span class="pill">GLOBAL MARKETS</span><span>Preview dashboard</span></div></header>
+<div class="layout">
+<aside><div class="navlabel">WORKSPACE</div><nav class="nav"><a class="active" href="#overview">Overview</a><a href="#currencies">Forex intelligence</a><a href="#rates">Interest rates</a><a href="#inflation">Inflation tracker</a><a href="#calendar">Economic calendar</a><a href="#centralbanks">Central banks</a><a href="#commodities">Commodities</a><a href="#crypto">Crypto & indices</a><a href="#analyst">AI analyst</a></nav><div class="navlabel">ACCOUNT</div><nav class="nav"><a href="#watchlist">My watchlist</a><a href="#plans">Subscription plans</a></nav></aside>
+<main id="overview">
+<div class="heading"><div><div class="eyebrow">GLOBAL MACRO MONITOR</div><h1>Market overview</h1><div class="sub">A structured view of the forces shaping financial markets.</div></div><div class="date">DEMO ENVIRONMENT · DATA NOT LIVE</div></div>
+<div class="notice">Preview only: all figures and events below are illustrative sample data, not current market data. Live data feeds and verified timestamps will be connected during integration.</div>
+<section class="grid stats">
+<div class="card"><div class="statlabel">USD policy rate · sample</div><div class="statvalue">4.00%</div><div class="sub">Illustrative reference value</div></div>
+<div class="card"><div class="statlabel">EUR policy rate · sample</div><div class="statvalue">2.25%</div><div class="sub">Illustrative reference value</div></div>
+<div class="card"><div class="statlabel">US inflation · sample</div><div class="statvalue">2.8%</div><div class="sub">Illustrative year-over-year</div></div>
+<div class="card"><div class="statlabel">Next major release</div><div class="statvalue">CPI</div><div class="sub">Sample calendar placeholder</div></div>
+</section>
+<section class="grid two">
+<div class="card" id="currencies"><h2>Currency strength monitor</h2><table class="table"><thead><tr><th>Currency</th><th>Macro tone</th><th>Key factor to monitor</th></tr></thead><tbody>
+<tr><td class="symbol">USD</td><td><span class="tag">Firm</span></td><td>Inflation & Fed guidance</td></tr><tr><td class="symbol">EUR</td><td><span class="tag warn">Mixed</span></td><td>ECB path & growth</td></tr><tr><td class="symbol">GBP</td><td><span class="tag warn">Mixed</span></td><td>Wages & services inflation</td></tr><tr><td class="symbol">JPY</td><td><span class="tag">Firming</span></td><td>BOJ normalisation</td></tr><tr><td class="symbol">CHF</td><td><span class="tag warn">Neutral</span></td><td>SNB policy & safe-haven demand</td></tr><tr><td class="symbol">AUD</td><td><span class="tag down">Soft</span></td><td>China demand & RBA</td></tr></tbody></table></div>
+<div class="card" id="analyst"><h2>Market intelligence brief</h2><div class="insight"><strong>Macro focus</strong><br>Compare the expected path of policy rates with incoming inflation, labour and growth data. A single release should be assessed against the broader trend.</div><div class="insight"><strong>Cross-asset transmission</strong><br>Changes in real yields and the US dollar can influence precious metals, while crude oil also responds to physical supply, inventories and OPEC+ decisions.</div><div class="insight"><strong>What to verify next</strong><br>Check the latest official central-bank communication, release values and revisions before forming a directional view.</div></div>
+</section>
+<section class="grid two">
+<div class="card" id="calendar"><h2>Upcoming economic events</h2>
+<div class="event"><div class="time">08:30<br>Sample</div><div><div class="eventname">Consumer Price Index</div><div class="eventmeta">United States · Previous / Forecast / Actual pending</div></div><span class="impact">HIGH</span></div>
+<div class="event"><div class="time">10:00<br>Sample</div><div><div class="eventname">Employment report</div><div class="eventmeta">United Kingdom · Previous / Forecast / Actual pending</div></div><span class="impact">HIGH</span></div>
+<div class="event"><div class="time">14:00<br>Sample</div><div><div class="eventname">Central bank policy statement</div><div class="eventmeta">Euro area · Decision and guidance</div></div><span class="impact">HIGH</span></div>
+<div class="event"><div class="time">All day</div><div><div class="eventname">Crude oil inventory watch</div><div class="eventmeta">United States · EIA data placeholder</div></div><span class="impact">MED</span></div>
+</div>
+<div class="card" id="rates"><h2>Policy rate comparison · sample</h2><div class="asset"><div><b>Federal Reserve</b><small>United States</small></div><b>4.00%</b></div><div class="asset"><div><b>Bank of England</b><small>United Kingdom</small></div><b>4.25%</b></div><div class="asset"><div><b>European Central Bank</b><small>Euro area</small></div><b>2.25%</b></div><div class="asset"><div><b>Bank of Japan</b><small>Japan</small></div><b>0.50%</b></div><div class="asset"><div><b>Swiss National Bank</b><small>Switzerland</small></div><b>0.25%</b></div></div>
+</section>
+<section class="grid three">
+<div class="card" id="commodities"><h2>Commodities intelligence</h2><div class="asset"><div><b>Gold</b><small>Real yields · USD · central-bank demand</small></div><span class="tag warn">Monitor</span></div><div class="asset"><div><b>Silver</b><small>Gold relationship · industrial demand</small></div><span class="tag warn">Monitor</span></div><div class="asset"><div><b>WTI crude</b><small>Inventories · OPEC+ · supply risk</small></div><span class="tag">Track</span></div></div>
+<div class="card" id="crypto"><h2>Crypto & indices</h2><div class="asset"><div><b>Bitcoin</b><small>Liquidity · rates · flows</small></div><span class="tag">Track</span></div><div class="asset"><div><b>NASDAQ 100</b><small>Yields · earnings · risk appetite</small></div><span class="tag">Track</span></div><div class="asset"><div><b>S&P 500</b><small>Growth · earnings · financial conditions</small></div><span class="tag">Track</span></div></div>
+<div class="card" id="centralbanks"><h2>Central bank watch</h2><div class="asset"><div><b>Fed · FOMC</b><small>Statement, projections & press conference</small></div><span class="tag warn">Review</span></div><div class="asset"><div><b>BOE · MPC</b><small>Vote split, minutes & guidance</small></div><span class="tag warn">Review</span></div><div class="asset"><div><b>ECB · Governing Council</b><small>Rates, projections & communication</small></div><span class="tag warn">Review</span></div></div>
+</section>
+<div class="footer">MARKET INTELLIGENCE · PRODUCT PREVIEW · NOT LIVE FINANCIAL DATA</div>
+</main></div>
+</body></html>
